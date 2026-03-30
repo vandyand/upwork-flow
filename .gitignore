@@ -1,0 +1,14 @@
+# User config (contains personal paths)
+config.yaml
+profile.yaml
+
+# All job data (personal proposals, scraped HTML, tracking)
+jobs/
+
+# Python
+*.pyc
+__pycache__/
+
+# OS
+.DS_Store
+Thumbs.db
