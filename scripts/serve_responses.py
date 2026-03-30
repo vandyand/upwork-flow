@@ -9,7 +9,7 @@ Usage:
     serve-responses &            # start server (background)
     serve-responses --check      # check if server is running
 
-The server serves files from ~/contracting/upwork/jobs/responses/
+The server serves files from <base_dir>/jobs/responses/ (configured in config.yaml)
 """
 
 import http.server
