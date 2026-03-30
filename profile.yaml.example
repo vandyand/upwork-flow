@@ -1,0 +1,45 @@
+# Your professional profile for job scoring.
+# Copy this to profile.yaml and edit with your skills.
+
+# Skills rated by strength tier.
+# Used by score_jobs.py to calculate the skill_match score.
+#   primary  = daily driver, highest match weight
+#   strong   = very comfortable, good match weight
+#   comfortable = can deliver, moderate match weight
+#   basic    = familiar, low match weight
+skills:
+  primary:
+    - python
+    - javascript
+    - react
+  strong:
+    - typescript
+    - node.js
+    - postgresql
+  comfortable:
+    - go
+    - docker
+    - aws
+  basic:
+    - java
+    - c#
+
+# Domain keywords that boost job relevance.
+# Format: keyword: weight (1-3).
+# Matched against job title and description text.
+domains:
+  machine learning: 3
+  data science: 3
+  web scraping: 2
+  automation: 2
+  full-stack: 2
+  api: 1
+
+# Score component weights (must sum to 100).
+# Adjust to prioritize what matters most to you.
+weights:
+  skill_match: 30     # How well the job matches your skills
+  competition: 25     # Fewer proposals = higher score
+  pay: 20             # Estimated hourly rate
+  client_quality: 15  # Client spending history, rating, payment verified
+  recency: 10         # How recently the job was posted

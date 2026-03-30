@@ -1,0 +1,13 @@
+# upwork-flow configuration
+# Copy this to config.yaml and edit with your settings.
+
+# Where browser downloads land.
+# Uncomment the line for your platform:
+# downloads_path: /mnt/c/Users/YOUR_USER/Downloads  # WSL (Windows Subsystem for Linux)
+# downloads_path: ~/Downloads                        # Linux
+# downloads_path: ~/Downloads                        # macOS
+
+# HTTP server port for the Fill App bookmarklet.
+# IMPORTANT: If you change this, you must also update the port in
+# scripts/bookmarklet-fill-app.js and regenerate bookmarklet-install.txt.
+port: 52839
