@@ -1,0 +1,42 @@
+UPWORK BOOKMARKLETS
+================================
+
+## 1. Scrape Job Tiles (search/recommended pages)
+
+Name: "Scrape Jobs"
+
+javascript:void((function(){var s=document.querySelectorAll('section.air3-card-section[data-ev-opening_uid]'),a=document.querySelectorAll('article.job-tile[data-ev-job-uid]'),t,p;if(s.length>0){t=s;p='recommended'}else if(a.length>0){t=a;p='search'}else{alert('No job tiles found.\n\nLooking for:\n- section.air3-card-section[data-ev-opening_uid]\n- article.job-tile[data-ev-job-uid]');return}var l=prompt('Found '+t.length+' '+p+' job tiles.\n\nFilename label (e.g. "ai-ml"):','');if(!l)return;l=l.toLowerCase().replace(/[^a-z0-9\-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');var h='<div class="scraped-job-tiles" data-page-type="'+p+'" data-count="'+t.length+'">\n';for(var i=0;i<t.length;i++){h+=t[i].outerHTML+'\n'}h+='</div>';var ts=Math.floor(Date.now()/1000),fn=l+'-'+ts+'.html',b=new Blob([h],{type:'text/html'}),u=URL.createObjectURL(b),el=document.createElement('a');el.href=u;el.download=fn;document.body.appendChild(el);el.click();document.body.removeChild(el);URL.revokeObjectURL(u);console.log('[Scraper] '+t.length+' tiles -> '+fn)})())
+
+Usage: Click on any Upwork job search/recommended page → enter label → downloads HTML
+Then run: upwork-import
+
+
+## 2. Scrape Application Page
+
+Name: "Scrape App"
+
+javascript:void((function(){var m=window.location.pathname.match(/\/~([^\/]+)/);if(!m){alert('Could not extract job ID from URL.');return}var id=m[1],f=document.querySelector('.fe-ui-application-vue')||document.querySelector('[class*="fe-job-apply"]')||document.querySelector('main')||document.body,b=new Blob([f.outerHTML],{type:'text/html'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=id+'.html';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);console.log('[App Scraper] '+id+'.html')})())
+
+Usage: Click on an Upwork application page (/apply/) → auto-downloads {jobSlug}.html
+Then run: upwork-import-app
+
+
+## 3. Fill Application Form
+
+Name: "Fill App"
+
+javascript:void((function(){var m=window.location.pathname.match(/\/~([^\/]+)/);if(!m){alert('Could not extract job ID from URL.');return}var jid=m[1];fetch('http://localhost:52839/'+jid+'.json').then(function(r){if(!r.ok)throw new Error('Server returned '+r.status);return r.json()}).then(function(d){var n=0;function F(t,v){var s=Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype,'value').set;s.call(t,v);t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));n++}if(d.cover_letter){var cl=document.getElementById('cover_letter_label');if(cl){var g=cl.closest('.form-group');var ta=g?g.querySelector('textarea'):null;if(ta)F(ta,d.cover_letter)}if(n===0){var ta2=document.querySelector('.cover-letter-area textarea');if(ta2)F(ta2,d.cover_letter)}}document.querySelectorAll('.fe-proposal-job-questions .form-group').forEach(function(g,i){var t=g.querySelector('textarea');if(!t)return;var k='question_'+(i+1);if(d[k])F(t,d[k])});if(n>0){console.log('[Filler] '+n+' fields');var b=document.createElement('div');b.textContent='Filled '+n+' field(s)';b.style.cssText='position:fixed;top:10px;right:10px;background:#14a800;color:white;padding:12px 20px;border-radius:8px;z-index:99999;font-size:14px;font-weight:bold;';document.body.appendChild(b);setTimeout(function(){b.remove()},3000)}else{alert('No fields filled. Check '+jid+'.json format.')}}).catch(function(e){alert('Failed to fetch '+jid+'.json:\n'+e.message+'\n\nIs serve-responses running? Does the file exist?')})})())
+
+Usage: First run `serve-responses &` in WSL. Then click on an Upwork application page.
+Requires jobs/responses/{jobSlug}.json to exist (relative to your upwork-flow repo).
+NOTE: Brave Shields (or other ad blockers) will block the localhost fetch.
+      Disable Shields on the Upwork page before running this bookmarklet.
+
+
+## Workflow Summary
+
+1. Search Upwork → click "Scrape Jobs" → run `upwork-import` → run `score-jobs`
+2. Pick top jobs → open apply URL → click "Scrape App" → run `upwork-import-app`
+3. Ask Claude to generate content → writes {jobSlug}.json
+4. Click "Fill App" on the application page → fields auto-fill
+5. Review, adjust, submit
